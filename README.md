@@ -1,4 +1,5 @@
-# zzt-skill
+# Jisairo-skill
+
 
 这里收着一些我自己长期在用、也会继续打磨的 skills。
 
