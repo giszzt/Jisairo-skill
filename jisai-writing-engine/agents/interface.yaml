@@ -1,0 +1,6 @@
+interface:
+  display_name: Jisai Writing Engine
+  short_description: 中文正式文稿的写作、修订与个人风格校准
+  default_prompt: 用 jisai-writing-engine 帮我起草或修改中文正式文稿，保留原始证据与固定术语。
+compatibility:
+  adapter_targets: [openai, claude, generic, agent-skills-compatible]

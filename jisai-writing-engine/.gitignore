@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Personal writing workspaces & drafts (do not publish private drafts)
+/LESSONS.md
+projects/
+
+# Personal corpus & headings (keep README.md, ignore personal texts)
+maintenance/corpus/*
+!maintenance/corpus/README.md
+maintenance/headings/*
+!maintenance/headings/README.md
+maintenance/baselines/
+maintenance/regression/
+
+# OS & editor
+.DS_Store
+Thumbs.db
