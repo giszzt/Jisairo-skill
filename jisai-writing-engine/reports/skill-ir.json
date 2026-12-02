@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0-jisai-lite",
+  "generated_at": "2026-12-02",
+  "package": {
+    "name": "jisai-writing-engine",
+    "version": "1.0.1",
+    "owner": "极思狂想",
+    "maturity_tier": "governed",
+    "lifecycle_stage": null,
+    "upstream_inspiration": null,
+    "upstream_sync": {}
+  },
+  "intent": {
+    "description": "可训练的中文专业写作风格引擎。内置经过实证校准的写作观、AI 腔禁忌清单、两套正式文体卡（学术论文与课题研究）与分阶段门控脚本，开箱即用；同时支持导入用户个人原文与修改稿，通过对比学习持续进化为用户本人的声音。当用户说\"按我的风格\"\"帮我写论文/课题/报告\"\"润色/改写\"\"去 AI 味\"\"风格迁移\"\"加入/更新风格库\"\"对比学习\"\"我改了\"\"导入我的文章\"时使用。未建档的正式文体同样适用，按写作观推演写法并说明，不硬套相近文体。",
+    "job_to_be_done": "可训练的中文专业写作风格引擎。内置经过实证校准的写作观、AI 腔禁忌清单、两套正式文体卡（学术论文与课题研究）与分阶段门控脚本，开箱即用；同时支持导入用户个人原文与修改稿，通过对比学习持续进化为用户本人的声音。当用户说\"按我的风格\"\"帮我写论文/课题/报告\"\"润色/改写\"\"去 AI 味\"\"风格迁移\"\"加入/更新风格库\"\"对比学习\"\"我改了\"\"导入我的文章\"时使用。未建档的正式文体同样适用，按写作观推演写法并说明，不硬套相近文体。",
+    "target_users": [
+      "Jisai operator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "exclusions": [],
+    "jisai_defaults": {}
+  },
+  "triggers": {
+    "should_trigger": [
+      "用我给的实验结果帮我写论文提纲",
+      "润色这份技术规范，保留固定字段",
+      "改写课题申报书的研究内容",
+      "按我的风格改写这份报告",
+      "用我改的论文定稿做对比学习",
+      "把我写的课题报告加入风格库"
+    ],
+    "should_not_trigger": [
+      "查一下明天的天气",
+      "帮我写一个 Python 文件转换脚本",
+      "识别这张图片上的表格"
+    ],
+    "near_neighbor": [
+      "帮我查这篇论文的 DOI",
+      "把这份课题报告转换成 PDF",
+      "写一个生日祝福",
+      "找三份技术规范的下载地址"
+    ]
+  },
+  "workflow": {
+    "router_rules": [],
+    "compact_workflow": [],
+    "gate_ladder": [],
+    "output_contract": []
+  },
+  "resources": {
+    "references": [],
+    "scripts": [
+      "scripts\\check_outline.py",
+      "scripts\\import_corpus.py",
+      "scripts\\improve.py",
+      "scripts\\layers.py",
+      "scripts\\metrics.py",
+      "scripts\\observe.py",
+      "scripts\\paper_corpus.py",
+      "scripts\\proposal_corpus.py",
+      "scripts\\rules_hints.py",
+      "scripts\\scan.py",
+      "scripts\\seams.py",
+      "scripts\\verify_skill.py"
+    ],
+    "evals": [
+      "evals\\trigger_cases.json"
+    ],
+    "reports": [
+      "reports\\creation-handoff.md",
+      "reports\\prior-art-research.md",
+      "reports\\skill-ir.json",
+      "reports\\trigger-eval.json"
+    ]
+  },
+  "portability": {
+    "canonical_format": null,
+    "adapter_targets": [
+      "openai",
+      "claude",
+      "generic",
+      "agent-skills-compatible"
+    ],
+    "activation": {},
+    "execution": {},
+    "trust": {},
+    "permissions": {},
+    "degradation": {}
+  },
+  "gates": {},
+  "evidence_boundary": {
+    "generated_reports_are_evidence": true,
+    "planned_work_is_evidence": false,
+    "missing_external_or_human_evidence_label": "missing evidence",
+    "public_claim_policy": "claim only what local validation, install proof, human review, or provider-backed evidence actually supports"
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Jisai Writing Engine"
+  short_description: "可训练的中文专业写作风格引擎：三阶段门控、双模式基线扫描与对比学习"
+  default_prompt: "Use $jisai-writing-engine to draft, revise, or calibrate Chinese formal writing with stage-gated checks."
+
+policy:
+  allow_implicit_invocation: true
