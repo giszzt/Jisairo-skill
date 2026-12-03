@@ -1,82 +1,88 @@
-# 中文写作风格引擎 · Jisai Writing Engine
+# 中文写作风格引擎
 
-写论文、课题材料和技术文稿时，先把结构和证据摆清楚，再把稿子改得像你自己写的。安装后可直接使用内置文体卡和合成范例，也可以用自己的文章与改稿逐步校准。
+**让 AI 把论文、申报书和技术报告从头写到尾，仍然像你。**
 
-## 安装
+单独润色一段，AI 往往写得挺顺。到了整篇报告，容易变成每章用同一种开头，段落各说各话，写到后半篇又换了口气。这个 Skill 从读者和提纲开始管，写到哪一节就读哪一节的样本，交稿前再用脚本找出偏离的地方。你亲手改过的定稿，也能留给下一篇参考。
 
 ```bash
 npx skills add giszzt/jisai-writing-engine --skill jisai-writing-engine
 ```
 
-- [ ] 安装步骤需要 Node.js 和 npx。用 `node --version`、`npx --version` 检查。
-- [ ] 扫描、提纲检查和 Markdown/TXT 语料导入需要 Python 3.10+。用 `python --version` 检查。核心脚本使用 Python 标准库。
-- [ ] Agent 需要支持 Agent Skills，并能读写工作区和执行 Python。装好后，进入 skill 目录运行 `python scripts/verify_skill.py`，成功时会输出 `ALL CHECKS PASSED!`。
+![替自己的声音刻一套铅字。钢笔、书册和铅字组成的封面插图](docs/assets/writing-engine-cover.png)
 
-## 你可以直接这样说
+## 看看它会怎么改稿
 
-- “按我给的实验记录做一份论文提纲。每节写清楚需要哪些结果支撑，提纲确认后再写正文。”
-- “改一下这段申报书的研究内容。保留三项任务和验收指标，把每项用什么方法、交付什么写清楚。”
-- “润色这份技术测评大纲。字段、指标原名、单位和阈值都保持原样。”
-- “把这几篇我写的论文加入个人语料库。下次写摘要时，参考我交代方法和实验结果的方式。”
-- “这是我改完的定稿。和你上次给的原稿做对比学习，列出值得复用的改法。”
+一份产线质检申报书，需要在「研究内容」里说清楚要做哪些工作。这里是一组内置的改稿示例。
 
-## 从提纲到交稿
+> **初稿**　全面提升产线质检智能化水平
+>
+> **改后**　研究多模态质检信息提取与自动标签分类技术，构建缺陷数据标签体系
 
-| 阶段 | 你会拿到什么 |
-| --- | --- |
-| 定提纲 | 明确读者、核心结论和锁定术语。新写正式文稿时，先查标题树和结构，再提交提纲供你确认。 |
-| 写正文 | 写到具体章节时，参照对应文体的段落样本。长文工作区保存写作约定、提纲和分版草稿。 |
-| 改稿与交付 | 终稿和扫描前后对比。脚本标出公式化句式、语域偏移和段落衔接问题，其中部分命中会给出改写示例。Agent 结合证据与上下文判断改法。 |
+「提升水平」可以放在研究目标里。评审扫到研究内容，关心的是你准备做什么、能交付什么。改完，标题就交代了要研究的技术和要建成的体系。这类取舍会记在样本里，下次遇到同类小节可以就近参考。[更多课题改稿对照](samples/proposal/revisions.md)
 
-内置[学术论文文体卡](genres/paper.md)和[课题研究文体卡](genres/proposal.md)。后者覆盖申报书、任务书、阶段报告、结题和委托研究报告。工作方案、技术规范、评审答复等可以走通用正式文稿流程，按实际用途确定结构并保留固定字段。
+## 一篇长稿是怎么写出来的
 
-例如，把标题里的“赋能”落到具体工作上，“数据治理赋能智能运维”可按实际内容改为“设备台账与巡检记录的关联方法”。扫描结果记的是可定位的问题，定稿时仍需核对技术事实、引文和数据。
+1. **先想读者会怎么看。** 审稿人要核对方法和证据，课题评审往往拿着任务和指标来回对照。同一批材料，写成论文或申报书时，章节各自要回答的问题会变。新稿先过提纲检查，确认后再展开。
+2. **写到哪一节，就读哪一节的样本。** 写摘要时看原文如何压缩方法和结论，写长小节时看完整小节的段落怎样接起来。样本库同时放典型段落、完整小节和改前改后，正好对应这三种需要。
+3. **检查具体偏在哪。** 完稿后脚本查标题、句长、用词密度和段落衔接，把命中的位置标出来。论文和课题材料各有默认统计基线。导入本人语料后，相关检查会优先用你的文章计算参照。论证是否站得住、某句是否该保留，仍要放回上下文审读。
 
-也可以在 skill 目录独立运行检查，将示例文件名换成你的 Markdown 文件。
+<p align="center">
+  <img src="docs/assets/section-samples.png" width="580" alt="左侧是一摞书，右侧是一盏台灯照亮眼前的样本。写到哪一段，就读取相应文体与段落的参考。">
+</p>
+
+## 安装后就能试
+
+内置 [论文](genres/paper.md) 和 [课题研究](genres/proposal.md) 文体卡。课题研究覆盖申报、开题、结题与委托研究报告。工作方案、技术规范等可以走通用流程，沿用你手头的目录、字段与术语。
+
+### 你可以直接这样说
+
+- 「用 `jisai-writing-engine` 把这些实验记录整理成论文提纲。逐节说清需要哪条结果支撑，先给我看提纲。」
+- 「这段申报书只写了要达到什么目标。保留验收指标，帮我把研究方法和交付物写具体。」
+- 「润色这份测评大纲。字段、指标、单位和阈值按原文保留。」
+- 「这是我改完的定稿。和你给的初稿做对比学习，看看我哪些改法值得留给下一篇。」
+
+## 让它学会你的写法
+
+先挑几篇自己写得满意的代表作。**完整文章用来算统计参照，选出来的段落和小节用来示范写法。** 可以请 Agent 从代表作里找一段写得紧凑的摘要、一节推得顺的论证，再整理成 [论文样本](samples/paper/README.md) 或 [课题样本](samples/proposal/README.md)。
+
+接下来，把你亲手改过的定稿和 AI 初稿放在一起，说「对比学习」。顺手改的一句可以跳过，有复用价值的先留进改稿对照。同一个习惯在多篇独立稿件里反复出现，再由你决定要不要写进文体卡。[个人语料与改稿学习指南](maintenance/guide.md)
+
+<details>
+<summary>环境、命令与常见问题（Troubleshooting）</summary>
+
+- [ ] 用 `node --version` 和 `npx --version` 确认安装工具可用。
+- [ ] Agent 需支持 Agent Skills 并能执行 Python。核心脚本需要 Python 3.10+，用 `python --version` 检查。
+- [ ] 如需验证安装，进入 Skill 目录运行 `python scripts/verify_skill.py`。通过时显示 `ALL CHECKS PASSED!`。
+
+在 Skill 目录执行以下命令。把示例路径换成自己的文件或目录。
 
 ```bash
+python scripts/import_corpus.py --genre paper --source my-papers
 python scripts/check_outline.py outline.md --genre paper
 python scripts/scan.py draft.md --genre paper
 python scripts/seams.py draft.md --genre paper
 ```
 
-## 调成自己的写法
-
-1. **导入本人原文。** 在 skill 目录运行下方命令，把 `my-papers` 换成存放本人 Markdown 或 TXT 论文的目录。对应文体的扫描会优先用个人语料计算基线。重复导入时，使用 `--keep-existing` 保留之前导入的不同文件。
-2. **挑章节样本。** 请 Agent 从代表作里选出摘要、概念界定、实证分析等段落，按[论文样本说明](samples/paper/README.md)或[课题样本说明](samples/proposal/README.md)补入本地样本库。统计基线校准频率，段落样本示范写法。
-3. **用定稿积累偏好。** 把你亲手改过的定稿发回，并说“对比学习”。常见改法会作为对照样本沉淀。文体规则的更新需要多篇独立证据和你的确认。详见[定制指南](maintenance/guide.md)。
-
-```bash
-python scripts/import_corpus.py --genre paper --source my-papers
-```
-
-可选的文件导入器按格式安装依赖。论文 PDF 使用 `pypdf`，课题 PDF 使用 `pymupdf`，课题 DOCX 使用 `python-docx`。旧版 DOC 读取需要 Windows、Microsoft Word 和 `pywin32`。
-
-## 本地数据与配置
-
-个人语料写入 `maintenance/corpus/`，你挑选的原文段落或改稿对照可能写入 `samples/`。建议在单独的本地副本积累这些材料，升级前备份。对比学习记录默认保存在用户目录下的 `.jisai-writing-engine-data/`，可用 `WRITING_ENGINE_DATA_DIR` 改数据目录，或用 `SKILL_LOG_DIR` 改日志目录。Python 检查与导入在本地读写文件。你交给 Agent 的材料如何处理，取决于所用的 Agent 与模型服务。
-
-## 常见问题（Troubleshooting）
-
-| 遇到的问题 | 处理办法 |
+| 遇到的问题 | 处理方法 |
 | --- | --- |
-| 安装后 Agent 没有找到技能 | 运行 `npx skills add giszzt/jisai-writing-engine --list` 检查可安装名称，再选择当前 Agent 安装并开启新会话。 |
-| 扫描仍显示默认基线 | 检查文章是否导入了当前 Agent 使用的那个 skill 副本，并确认导入和扫描使用相同的文体代码。 |
-| PDF 或 Word 读不到正文 | 确认对应依赖已安装。扫描件先经 OCR 转为可选中文的 PDF 或 UTF-8 文本，再导入。 |
-| 有些扫描命中应该保留 | 给 Agent 原始上下文和保留理由，请它在交付时注明。提纲中的固定专名可用 `--locked` 指定。 |
+| Agent 找不到技能 | 用 `npx skills add giszzt/jisai-writing-engine --list` 检查可安装名称，为当前 Agent 安装后开新会话。 |
+| 导入后仍用默认基线 | 检查导入与扫描是否在同一 Skill 副本，并使用相同文体代码。 |
+| PDF 或 Word 提取不到正文 | 论文 PDF 导入依赖 `pypdf`，课题 PDF 依赖 `pymupdf`，DOCX 依赖 `python-docx`。旧版 DOC 读取需要 Windows、Microsoft Word 和 `pywin32`。扫描件先做 OCR。 |
 
-使用旧版 `writing-style` 的读者，可以安装新版并按上面的步骤重新导入本人原文、整理代表段落。先备份旧版的个人样本和素材。
+语料和精选样本分别写到本地 `maintenance/corpus/` 和 `samples/`。重复导入前请备份，想保留已有语料文件可加 `--keep-existing`。对比学习记录默认存入用户目录下的 `.jisai-writing-engine-data/logs/`，可用 `WRITING_ENGINE_DATA_DIR` 或 `SKILL_LOG_DIR` 调整。脚本在本地执行，提交给 Agent 的材料按所用模型服务的方式处理。
 
-维护者可用 `jisai-meta-skill` 提供的 `validate_skill.py` 做发布包检查。安装后的功能自检使用本仓库的 `scripts/verify_skill.py`。
+维护者可以用 `jisai-meta-skill` 的 `validate_skill.py` 校验包结构。
+
+</details>
 
 <!-- jisai-profile:start -->
 ## 关于极思狂想
 
-- 微信公众号: 极思狂想（ID: Jisairo）
-- GitHub: https://github.com/giszzt
+- 微信公众号：极思狂想（ID `Jisairo`）
+- [GitHub](https://github.com/giszzt)
 
 <!-- jisai-profile:end -->
 
 ## 许可证
 
-[MIT](LICENSE)。安装工具由 [Vercel Skills CLI](https://github.com/vercel-labs/skills) 提供。
+[MIT](LICENSE)。安装使用 [Vercel Skills CLI](https://github.com/vercel-labs/skills)。

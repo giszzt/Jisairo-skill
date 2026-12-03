@@ -9,7 +9,7 @@
 
 | Skill | 说明 |
 | --- | --- |
-| [jisai-writing-engine](./jisai-writing-engine/) | 中文正式文稿写作与润色，内置论文、课题研究文体卡，支持语料导入与改稿对比学习。[独立仓库与版本发布](https://github.com/giszzt/jisai-writing-engine) |
+| [jisai-writing-engine](./jisai-writing-engine/) | 把整篇中文论文和报告写得更像你。按章节读样本，用个人语料校稿，从你的定稿里学写法。[项目主页](https://github.com/giszzt/jisai-writing-engine) |
 | [ppt-notes-writer](./ppt-notes-writer/) | PPT 演讲者备注生成工具，用于根据幻灯片内容生成适合现场讲述的 speaker notes。 |
 | [photo2slide](./photo2slide/) | 将现场拍摄、侧拍或受遮挡的 PPT 照片重建为正面、完整、清晰的标准幻灯片 PNG。 |
 | [FigEdit · 图易编](https://github.com/giszzt/figedit) | 把截图、论文配图和流程图重建为可编辑 SVG 与原生 PowerPoint，保留文字、形状、公式和必要的图片资产。已迁移至独立仓库。 |
